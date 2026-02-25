@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación Cumpleaños 1 Añito</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Comic Sans MS', cursive;
+    background:linear-gradient(#87CEFA,#fff);
+    overflow:hidden;
+    text-align:center;
+}
+
+/* Globo */
+#globo{
+    position:absolute;
+    bottom:-150px;
+    left:50%;
+    transform:translateX(-50%);
+    width:120px;
+    height:150px;
+    background:radial-gradient(circle at 30% 30%, #ff4da6, #ff0066);
+    border-radius:50% 50% 45% 45%;
+    cursor:pointer;
+    animation:subir 10s linear forwards;
+}
+
+#globo::after{
+    content:"";
+    position:absolute;
+    bottom:-40px;
+    left:50%;
+    width:2px;
+    height:40px;
+    background:#555;
+}
+
+@keyframes subir{
+    to{ bottom:100vh; }
+}
+
+/* Invitación */
+#card{
+    display:none;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    max-width:400px;
+    animation:abrir 1s forwards;
+}
+
+@keyframes abrir{
+    to{ transform:translate(-50%,-50%) scale(1); }
+}
+
+h1{
+    color:#ff3399;
+}
+
+.animalitos{
+    font-size:40px;
+    margin:10px 0;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    background:#ff3399;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:15px;
+}
+
+button:hover{
+    background:#ff0066;
+}
+</style>
+</head>
+
+<body>
+
+<div id="globo"></div>
+
+<div id="card">
+    <h1>🎉 ¡Mi Primer Añito! 🎉</h1>
+    <div class="animalitos">🤡 🐝 🐷 🐰 🐻</div>
+    <p>Te invito a celebrar mi cumpleaños número 1 🥳</p>
+    <p><strong>📅 Fecha:</strong> 30 de Mayo</p>
+    <p><strong>⏰ Hora:</strong> 3:00 PM</p>
+    <p>Ven a divertirte con el payasito y los animalitos 🎈</p>
+    <button onclick="alert('🎉 ¡Gracias por confirmar asistencia! 🥳')">
+        Confirmar Asistencia
+    </button>
+</div>
+
+<script>
+const globo = document.getElementById("globo");
+const card = document.getElementById("card");
+
+globo.addEventListener("click", explotar);
+globo.addEventListener("touchstart", explotar);
+
+function explotar(){
+    globo.style.animation="none";
+    globo.style.transform="translateX(-50%) scale(1.5)";
+    globo.style.background="white";
+    globo.style.boxShadow="0 0 60px 30px pink";
+    
+    setTimeout(()=>{
+        globo.remove();
+</script>

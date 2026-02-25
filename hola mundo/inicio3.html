@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Primer Añito</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Comic Sans MS', cursive;
+    background:linear-gradient(180deg,#87CEFA,#fff);
+    overflow:hidden;
+    text-align:center;
+}
+
+/* Globo flotando */
+#globo{
+    position:absolute;
+    bottom:-150px;
+    left:50%;
+    transform:translateX(-50%);
+    width:130px;
+    height:160px;
+    background:radial-gradient(circle at 30% 30%, #ff66cc, #ff0066);
+    border-radius:50%;
+    cursor:pointer;
+    animation:subir 10s linear forwards, flotar 2s ease-in-out infinite alternate;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:bold;
+}
+
+#globo::after{
+    content:"";
+    position:absolute;
+    bottom:-50px;
+    left:50%;
+    width:2px;
+    height:50px;
+    background:#444;
+}
+
+@keyframes subir{
+    from{ bottom:-150px; }
+    to{ bottom:75%; }
+}
+
+@keyframes flotar{
+    from{ transform:translateX(-50%) translateY(0); }
+    to{ transform:translateX(-50%) translateY(-15px); }
+}
+
+/* Tarjeta */
+#card{
+    display:none;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.3);
+    max-width:400px;
+}
+
+.mostrar{
+    display:block !important;
+    animation:abrir 0.8s forwards;
+}
+
+@keyframes abrir{
+    to{ transform:translate(-50%,-50%) scale(1); }
+}
+
+h1{
+    color:#ff3399;
+}
+
+.animalitos{
+    font-size:45px;
+    margin:10px 0;
+}
+
+/* Botón */
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:30px;
+    background:#ff3399;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:15px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff0066;
+    transform:scale(1.1);
+}
+
+/* Confetti */
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    top:-10px;
+    animation:caer 3s linear forwards;
+}
+
+@keyframes caer{
+    to{
+        transform:translateY(100vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="globo">🎈<br>¡Tócame!</div>
+
+<div id="card">
+    <h1>🎉 ¡Mi Primer Añito! 🎉</h1>
+    <div class="animalitos">🤡 🐝 🐷 🐰 🐻</div>
+    <p>Te invito a celebrar mi cumpleaños número 1 🥳</p>
+    <p><strong>📅 Fecha:</strong> 30 de Mayo</p>
+    <p><strong>⏰ Hora:</strong> 3:00 PM</p>
+    <p>Ven a divertirte con el payasito y los animalitos 🎪✨</p>
+    <button onclick="alert('🎉 ¡Gracias por confirmar asistencia! 🥳')">
+        Confirmar Asistencia
+    </button>
+</div>
+
+<audio id="popSound">
+<source src="https://assets.mixkit.co/sfx/preview/mixkit-balloon-pop-2358.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const globo = document.getElementById("globo");
+const card = document.getElementById("card");
+const sonido = document.getElementById("popSound");
+
+function explotar(){
+    globo.style.animation="none";
+    globo.innerHTML="💥";
+    globo.style.background="transparent";
+    globo.style.fontSize="60px";
+    
+    sonido.play();
+    lanzarConfetti();
+
+    setTimeout(()=>{
+        globo.remove();
+        card.classList.add("mostrar");
+    },500);
+}
+
+function lanzarConfetti(){
+    for(let i=0;i<80;i++){
+        const confetti=document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left=Math.random()*100+"vw";
+        confetti.style.backgroundColor=
+            `hsl(${Math.random()*360},100%,50%)`;
+        confetti.style.animationDuration=(Math.random()*2+2)+"s";
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{confetti.remove();},4000);
+    }
+}
+
+globo.addEventListener("click", explotar);
+globo.addEventListener("touchstart", explotar);
+</script>
+
+</body>
+</html>

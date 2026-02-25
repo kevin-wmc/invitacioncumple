@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación 1er Añito</title>
+
+<style>
+body{
+     margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #a2ddff, #c6faae);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Globo */
+
+
+
+.globo{
+    position:absolute;
+    bottom:-150px;
+    width:100px;
+    height:130px;
+    border-radius:50%;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:30px;
+    animation:subir 6s linear forwards, flotar 2s ease-in-out infinite alternate;
+}
+
+.globo::after{
+    content:"";
+    position:absolute;
+    bottom:-45px;
+    left:50%;
+    width:2px;
+    height:45px;
+    background:#555;
+    transform:translateX(-50%);
+    border-radius:50%;
+}
+
+@keyframes subir{
+    from { bottom:-150px; }
+    to { bottom:80%; }
+}
+
+/* Invitación */
+#card{
+    display:none;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:rgb(255, 255, 255);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    max-width:400px;
+    display: flex;
+}
+
+.mostrar{
+    display:block !important;
+    animation:abrir 0.8s forwards;
+}
+
+@keyframes abrir{
+    to{ transform:translate(-50%,-50%) scale(1); }
+}
+
+h1{
+    color:#33ffa0;
+}
+
+.animalitos{
+    font-size:40px;
+    margin:10px 0;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    background:#ff3399;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:15px;
+}
+
+button:hover{
+    background:#ff0066;
+}
+</style>
+</head>
+
+<body>
+
+<div id="globo"><br></div>
+
+<div id="card">
+    <h1>🎉 ¡Mi Primer Añito! 🎉</h1>
+    <p>Te invito a celebrar mi primer cumpleaños 🥳</p>
+    <p><strong>📅 Fecha:</strong> 30 de Mayo</p>
+    <p><strong>⏰ Hora:</strong> 3:00 PM</p>
+    <p>Ven a divertirte 🎈</p>
+    <button onclick="alert('🎉 ¡Gracias por confirmar asistencia! 🥳')">
+        Confirmar Asistencia
+    </button>
+</div>
+
+<script>
+const card = document.getElementById("card");
+
+let intervaloGlobos;
+let invitacionAbierta = false;
+
+// Crear globos cada 2 segundos
+function iniciarGlobos(){
+    intervaloGlobos = setInterval(crearGlobo, 1000);
+}
+
+function crearGlobo(){
+    if(invitacionAbierta) return;
+
+    const globo = document.createElement("div");
+    globo.classList.add("globo");
+
+    globo.style.left = Math.random() * 90 + "%";
+    globo.style.background = `hsl(${Math.random(3000)*260},100%,60%)`;
+    globo.innerHTML = "";
+
+    globo.addEventListener("click", ()=>explotar(globo));
+    globo.addEventListener("touchstart", ()=>explotar(globo));
+
+    document.body.appendChild(globo);
+
+    // eliminar después de subir
+    setTimeout(()=> globo.remove(), 6000);
+}
+
+function explotar(globo){
+    if(invitacionAbierta) return;
+
+    invitacionAbierta = true;
+    clearInterval(intervaloGlobos);
+
+    globo.innerHTML = "";
+    globo.style.background = "transparent";
+    globo.style.fontSize = "60px";
+
+    lanzarConfetti();
+
+    setTimeout(()=>{
+        document.querySelectorAll(".globo").forEach(g=>g.remove());
+        card.classList.add("mostrar");
+    },500);
+}
+
+function lanzarConfetti(){
+    for(let i=0;i<80;i++){
+        const confetti=document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left=Math.random()*0+"vw";
+        confetti.style.backgroundColor=
+            `hsl(${Math.random()*360},100%,50%)`;
+        confetti.style.animationDuration=(Math.random()*2+2)+"s";
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{confetti.remove();},4000);
+    }
+}
+
+iniciarGlobos();
+</script>
+
+</body>
+</html>
